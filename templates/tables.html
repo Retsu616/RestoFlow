@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>RestoFlow - Столики</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Схема залу: {{ venue_name }}</h1>
+    <div class="table-container">
+        {% for t in tables %}
+        <div class="table-card">
+            <h3>Столик № {{ t.table_number }}</h3>
+            <p>Місць: {{ t.capacity }}</p>
+            <p>Статус: 
+                {% if t.current_status == 'available' %}
+                    <span class="status-available">Вільний</span>
+                {% elif t.current_status == 'occupied' %}
+                    <span class="status-occupied">Зайнятий</span>
+                {% else %}
+                    <span class="status-reserved">Заброньовано</span>
+                {% endif %}
+            </p>
+            {% if t.current_status == 'available' %}
+                <a href="/book/{{ t.id }}" style="text-decoration: none;"><button class="btn-book">Обрати столик</button></a>
+            {% else %}
+                <button class="btn-book btn-disabled" disabled>Недоступно</button>
+            {% endif %}
+        </div>
+        {% else %}
+        <p>У цьому закладі поки немає доданих столиків.</p>
+        {% endfor %}
+    </div>
+    <div style="text-align: center; width: 100%; margin-top: 40px;">
+    <a href="/venues" class="btn-premium btn-outline" style="display: inline-block; box-sizing: border-box; font-size: 1rem; padding: 15px 40px;">Обрати інший заклад</a>
+</div>
+</body>
+</html>	

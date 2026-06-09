@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Відгуки клієнтів - RestoFlow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="premium-hero" style="max-width: 800px; padding: 40px;">
+        <h2 class="premium-title" style="font-size: 3rem; margin-bottom: 20px;">Відгуки гостей</h2>
+        <div class="premium-divider"></div>
+        
+        <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">
+            <a href="/" class="btn-premium btn-outline" style="flex: 1; min-width: 200px; box-sizing: border-box; text-align: center; margin: 0; display: flex; align-items: center; justify-content: center; min-height: 54px; font-size: 1rem;">На головну</a>
+            
+            <a href="/review" class="btn-premium btn-gold" style="flex: 1; min-width: 200px; box-sizing: border-box; text-align: center; margin: 0; display: flex; align-items: center; justify-content: center; min-height: 54px; font-size: 1rem;">Залишити відгук</a>
+        </div>
+
+        {% if error_msg %}
+            <div style="background: rgba(231, 76, 60, 0.2); border-left: 4px solid #e74c3c; padding: 15px; margin-bottom: 20px; color: #fff; text-align: left;">
+                <b>Помилка БД:</b> {{ error_msg }}
+            </div>
+        {% endif %}
+
+        {% if reviews %}
+            {% for r in reviews %}
+            <div class="review-card" style="margin-bottom: 20px; padding: 25px; border-left: 4px solid var(--primary-color);">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; margin-bottom: 15px;">
+                    <strong style="color: var(--primary-color); font-size: 1.2rem;">👤 {{ r.client_name }}</strong>
+                    
+                    {% if r.created_at %}
+                        <span style="color: #7f8c8d; font-size: 0.9rem;">{{ r.created_at }}</span>
+                    {% endif %}
+                </div>
+                <div style="color: #f1c40f; font-size: 1.3rem; margin-bottom: 10px;">
+                    Оцінка: {{ r.rating }} / 5 ⭐
+                </div>
+                <p style="color: #d1d8e0; line-height: 1.6; font-style: italic; margin: 0;">
+                    "{{ r.comment }}"
+                </p>
+            </div>
+            {% endfor %}
+        {% else %}
+            {% if not error_msg %}
+                <h3 style="color: #d1d8e0; font-family: 'Montserrat', sans-serif;">Ще немає жодного відгуку. Будьте першим!</h3>
+            {% endif %}
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>RestoFlow - Особистий кабінет</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="premium-hero" style="max-width: 900px; padding: 40px; margin-top: 40px;">
+        <h2 class="premium-title" style="font-size: 2.5rem; margin-bottom: 10px;">Особистий кабінет</h2>
+        <p class="premium-subtitle">Користувач: <span style="color: var(--primary-color); font-weight: 500;">{{ session.username }}</span></p>
+        <div class="premium-divider"></div>
+        
+        <h3 style="color: #fff; font-family: 'Playfair Display', serif; text-align: left; margin-top: 30px;">Історія ваших бронювань</h3>
+        
+        <div class="admin-container" style="background: none; padding: 0; box-shadow: none; margin-top: 20px;">
+            <table>
+                <tr>
+                    <th>№ Бронювання</th>
+                    <th>Заклад</th>
+                    <th>Номер столика</th>
+                    <th>Дата візиту</th>
+                    <th>Час візиту</th>
+                    <th>Статус</th>
+                </tr>
+                {% for b in bookings %}
+                <tr>
+                    <td>{{ b.booking_id }}</td>
+                    <td>{{ b.restaurant_name }}</td>
+                    <td>№ {{ b.table_number }}</td>
+                    <td>{{ b.res_date }}</td>
+                    <td>{{ b.res_time }}</td>
+                    <td>
+                        {% if b.status == 'active' %}
+                            <span style="color: #f1c40f; font-weight: bold;">Активне</span>
+                        {% else %}
+                            <span style="color: #7f8c8d;">Завершено</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6">Ви ще не здійснювали бронювань столикiв.</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div style="margin-top: 40px; display: flex; gap: 15px; justify-content: center;">
+            <a href="/" class="btn-premium btn-outline" style="padding: 12px 30px; font-size: 0.9rem; margin: 0;">На головну</a>
+            <a href="/venues" class="btn-premium btn-gold" style="padding: 12px 30px; font-size: 0.9rem; margin: 0;">Забронювати столик</a>
+        </div>
+    </div>
+</body>
+</html>

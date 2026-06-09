@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>RestoFlow - Вхід</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Авторизація в системі</h1>
+    <div class="form-box">
+        <form method="POST" action="/login">
+            <input type="text" name="phone" placeholder="Введіть ваш телефон" required><br>
+            <input type="password" name="password" placeholder="Пароль" required><br>
+            <button type="submit">Увійти</button>
+        </form>
+    </div>
+    <br>
+    <a href="/">Повернутися на головну</a>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestoFlow - Головна</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <style>
+        /* Контейнер для кнопки у правому верхньому куті */
+        .top-right-container {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            z-index: 999;
+        }
+        
+        /* Стиль преміум-кнопки для верхнього меню */
+        .btn-top-corner {
+            display: inline-block;
+            padding: 10px 20px;
+            border: 1px solid #f1c40f;
+            color: #f1c40f;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            background: rgba(11, 12, 16, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-top-corner:hover {
+            background-color: #f1c40f;
+            color: #0b0c10;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(241, 196, 15, 0.3);
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="top-right-container">
+        {% if session.username %}
+            <a href="/profile" class="btn-top-corner">👤 Особистий кабінет</a>
+        {% else %}
+            <a href="/login" class="btn-top-corner">🔑 Вхід</a>
+        {% endif %}
+    </div>
+    
+    <div class="premium-hero fade-in-down">
+        <h1 class="premium-title">RestoFlow</h1>
+        <p class="premium-subtitle">Мистецтво смаку. Бездоганність сервісу.</p>
+        <div class="premium-divider"></div>
+        
+        <div class="action-buttons">
+            {% if session.username %}
+                <div class="welcome-text">Вітаємо, <span>{{ session.username }}</span></div>
+                <div class="btn-grid-premium">
+                    <a href="/venues" class="btn-premium btn-gold">Бронювання столика</a>
+                    <a href="/review" class="btn-premium btn-outline">Залишити відгук</a>
+                    <a href="/reviews_list" class="btn-premium btn-outline">Читати відгуки</a>
+                    <a href="/logout" class="btn-premium btn-outline btn-danger-outline">Вийти</a>
+                </div>
+            {% else %}
+                <div class="btn-grid-premium">
+                    <a href="/venues" class="btn-premium btn-gold">Переглянути заклади</a>
+                    <a href="/login" class="btn-premium btn-outline">Увійти</a>
+                    <a href="/register" class="btn-premium btn-outline">Реєстрація</a>
+                    <a href="/reviews_list" class="btn-premium btn-outline">Переглянути відгуки</a>
+                </div>
+            {% endif %}
+            
+            {% if session.role == 'admin' %}
+                <div class="admin-divider"></div>
+                <a href="/admin" class="btn-premium btn-outline" style="border-color: var(--info); color: var(--info);">Управління рестораном</a>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>

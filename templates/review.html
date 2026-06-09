@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Залишити відгук - RestoFlow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="premium-hero" style="max-width: 600px; padding: 50px;">
+        <h2 class="premium-title" style="font-size: 2.5rem; margin-bottom: 20px;">Ваші враження</h2>
+        <div class="premium-divider"></div>
+        
+        <form action="/review" method="POST" style="text-align: left; font-family: 'Montserrat', sans-serif;">
+            
+            <label style="color: #d1d8e0; font-weight: 500; font-size: 1.1rem;">Ваш номер телефону (для перевірки):</label>
+            <input type="text" name="phone" required placeholder="Напр. 0991112231">
+
+            <label style="color: #d1d8e0; font-weight: 500; font-size: 1.1rem;">Оцінка закладу:</label>
+            <select name="rating" required>
+                <option value="5">⭐⭐⭐⭐⭐ - Відмінно (Бездоганний сервіс)</option>
+                <option value="4">⭐⭐⭐⭐ - Добре (Все сподобалось)</option>
+                <option value="3">⭐⭐⭐ - Нормально (Є зауваження)</option>
+                <option value="2">⭐⭐ - Погано (Не сподобалось)</option>
+                <option value="1">⭐ - Жахливо (Більше не прийду)</option>
+            </select>
+            
+            <label style="color: #d1d8e0; font-weight: 500; font-size: 1.1rem;">Ваш коментар:</label>
+            <textarea name="comment" rows="4" required placeholder="Поділіться вашими враженнями..."></textarea>
+            
+            <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 30px;">
+                <button type="submit" class="btn-premium btn-gold" style="width: 100%; box-sizing: border-box; font-size: 1rem; margin: 0; min-height: 54px;">Відправити відгук</button>
+                
+                <a href="/" class="btn-premium btn-outline" style="width: 100%; box-sizing: border-box; font-size: 1rem; margin: 0; min-height: 54px; display: flex; align-items: center; justify-content: center;">Повернутися на головну</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

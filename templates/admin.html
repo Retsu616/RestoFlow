@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>RestoFlow - Панель адміністратора</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Панель керування RestoFlow (Звітність та Керування)</h1>
+    
+    <div class="admin-container">
+        <h2>Журнал активних бронювань та замовлень</h2>
+		<input type="text" id="searchInput" onkeyup="filterTable()" placeholder="🔍 Пошук за клієнтом, телефоном, закладом або статусом..." style="width: 100%; padding: 15px; margin-bottom: 20px; border: 2px solid #2980b9; border-radius: 8px; font-size: 16px; box-sizing: border-box;">
+        <table id="adminTable">
+    <tr>
+        <th onclick="sortTable(0)" class="sortable-header">№ ⇕</th>
+        <th onclick="sortTable(1)" class="sortable-header">Ім'я ⇕</th>
+        <th onclick="sortTable(2)" class="sortable-header">Номер телефону ⇕</th>
+        <th onclick="sortTable(3)" class="sortable-header">Назва закладу ⇕</th>
+        <th onclick="sortTable(4)" class="sortable-header">Номер столику ⇕</th>
+        <th onclick="sortTable(5)" class="sortable-header">Дата візиту ⇕</th>
+        <th onclick="sortTable(6)" class="sortable-header">Час візиту ⇕</th>
+        <th onclick="sortTable(7)" class="sortable-header">Заказ ⇕</th>
+        <th onclick="sortTable(8)" class="sortable-header">Стан замовлення ⇕</th>
+        <th onclick="sortTable(9)" class="sortable-header">Дія ⇕</th>
+    </tr>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ b.booking_id }}</td>
+                <td>{{ b.username }}</td>
+                <td>{{ b.phone }}</td>
+                <td>{{ b.venue_name }}</td>
+                <td>{{ b.table_number }}</td>
+                <td>{{ b.reservation_date }}</td>
+                <td>{{ b.reservation_time }}</td>
+                <td class="dishes">{{ b.ordered_dishes if b.ordered_dishes else 'Без замовлення страв' }}</td>
+                <td><b>{{ b.status }}</b></td>
+                <td>
+                    {% if b.status == 'active' %}
+                        <form method="POST" action="/admin/complete/{{ b.booking_id }}" style="margin: 0;">
+                            <button type="submit" class="btn-select" style="padding: 6px 10px; font-size: 12px;" onclick="return confirm('Клієнт пішов? Завершити візит та звільнити столик?');">✅ Завершити</button>
+                        </form>
+                    {% else %}
+                        <span style="color: gray; font-weight: bold;">Завершено</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="10">Бронювань поки що немає. Всі столики вільні.</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <h2 style="margin-top: 50px;">База зареєстрованих користувачів</h2>     
+        <table>
+		<input type="text" id="searchUsersInput" onkeyup="filterUsersTable()" placeholder="🔍 Пошук за ім'ям, телефоном або роллю..." style="width: 100%; padding: 15px; margin-bottom: 20px; border: 2px solid #2980b9; border-radius: 8px; font-size: 16px; box-sizing: border-box;">
+        
+        <table id="usersTable">
+            <tr>
+                <th>ID</th>
+                <th>Ім'я клієнта</th>
+                <th>Телефон</th>
+                <th>Роль у системі</th>
+                <th>Дата реєстрації</th>
+            </tr>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.id }}</td>
+                <td>{{ u.username }}</td>
+                <td>{{ u.phone }}</td>
+                <td>
+                    {% if u.role == 'admin' %}
+                        <span class="role-admin">Адміністратор</span>
+                    {% else %}
+                        Клієнт
+                    {% endif %}
+                </td>
+                <td>{{ u.created_at }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">Користувачів не знайдено.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    
+    <br>
+    <a href="/">Повернутися на головну сторінку</a>
+
+<script>
+    function filterTable() {
+        let input = document.getElementById("searchInput");
+        let filter = input.value.toUpperCase();
+        let table = document.getElementById("adminTable");
+        let tr = table.getElementsByTagName("tr");
+
+        for (let i = 1; i < tr.length; i++) {
+            let rowMatches = false;
+            let td = tr[i].getElementsByTagName("td");
+            
+            for (let j = 0; j < td.length; j++) {
+                if (td[j]) {
+                    let cellText = td[j].textContent || td[j].innerText;
+                    if (cellText.toUpperCase().indexOf(filter) > -1) {
+                        rowMatches = true;
+                        break;
+                    }
+                }
+            }
+            
+            if (rowMatches) {
+                tr[i].style.display = "";
+            } else {
+                tr[i].style.display = "none";
+            }
+        }
+    }
+	
+	function filterUsersTable() {
+        let input = document.getElementById("searchUsersInput");
+        let filter = input.value.toUpperCase();
+        let table = document.getElementById("usersTable");
+        let tr = table.getElementsByTagName("tr");
+
+        for (let i = 1; i < tr.length; i++) {
+            let rowMatches = false;
+            let td = tr[i].getElementsByTagName("td");
+            
+            for (let j = 0; j < td.length; j++) {
+                if (td[j]) {
+                    let cellText = td[j].textContent || td[j].innerText;
+                    if (cellText.toUpperCase().indexOf(filter) > -1) {
+                        rowMatches = true;
+                        break; 
+                    }
+                }
+            }
+            
+            if (rowMatches) {
+                tr[i].style.display = "";
+            } else {
+                tr[i].style.display = "none";
+            }
+        }
+    }
+    </script>
+
+<script>
+function sortTable(n) {
+  var table = document.getElementById("adminTable");
+  var rows, switching, i, xText, yText, xVal, yVal, shouldSwitch, dir, switchcount = 0;
+  switching = true;
+  dir = "asc"; 
+  
+  while (switching) {
+    switching = false;
+    rows = table.rows;
+    
+    for (i = 1; i < (rows.length - 1); i++) {
+      shouldSwitch = false;
+      
+      xText = rows[i].getElementsByTagName("TD")[n].textContent.trim();
+      yText = rows[i + 1].getElementsByTagName("TD")[n].textContent.trim();
+      
+      xVal = xText;
+      yVal = yText;
+
+      if (xText.match(/^\d{1,2}:\d{2}(:\d{2})?$/) && yText.match(/^\d{1,2}:\d{2}(:\d{2})?$/)) {
+          xVal = parseInt(xText.replace(/:/g, ''));
+          yVal = parseInt(yText.replace(/:/g, ''));
+      }
+      else if (xText.match(/^\d{2}\.\d{2}\.\d{4}$/) && yText.match(/^\d{2}\.\d{2}\.\d{4}$/)) {
+          var xParts = xText.split('.');
+          var yParts = yText.split('.');
+          xVal = parseInt(xParts[2] + xParts[1] + xParts[0]);
+          yVal = parseInt(yParts[2] + yParts[1] + yParts[0]);
+      }
+      else if (!isNaN(parseFloat(xText)) && isFinite(xText) && !isNaN(parseFloat(yText)) && isFinite(yText)) {
+          xVal = parseFloat(xText);
+          yVal = parseFloat(yText);
+      } 
+      else {
+          xVal = xVal.toLowerCase();
+          yVal = yVal.toLowerCase();
+      }
+
+      if (dir == "asc") {
+        if (xVal > yVal) {
+          shouldSwitch = true;
+          break;
+        }
+      } else if (dir == "desc") {
+        if (xVal < yVal) {
+          shouldSwitch = true;
+          break;
+        }
+      }
+    }
+    
+    if (shouldSwitch) {
+      rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+      switching = true;
+      switchcount++;      
+    } else {
+      if (switchcount == 0 && dir == "asc") {
+        dir = "desc";
+        switching = true;
+      }
+    }
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>RestoFlow - Вибір закладу</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Оберіть заклад для візиту</h1>
+    <div class="venue-container">
+        {% for v in venues %}
+        <div class="venue-card">
+            <h3>{{ v.name }}</h3>
+            <p style="color: #666;">📍 {{ v.address }}</p>
+            <a href="/tables/{{ v.id }}" style="text-decoration: none;">
+                <button class="btn-select">Переглянути столики</button>
+            </a>
+        </div>
+        {% else %}
+        <p>Закладів не знайдено.</p>
+        {% endfor %}
+    </div>
+    <div style="text-align: center; width: 100%; margin-top: 40px;">
+    <a href="/" class="btn-premium btn-outline" style="display: inline-block; box-sizing: border-box; font-size: 1rem; padding: 15px 40px;">Повернутися на головну</a>
+</div>
+</body>
+</html>
